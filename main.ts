@@ -365,13 +365,25 @@ ellipse(524, 598, 8, 5, C("#7a9a3d"), 0, 2);
   const [hx, hy] = at(0, -104);
   ellipse(hx, hy, 30, 12, C("#f6c453"), -0.18, 3.5); // tiny bottle-cap hat
 }
+// milk's torch, drawn in front so the guard duty reads at thumbnail size
+poly([[352, 622], [520, 560], [540, 668], [360, 650]], C("#ffedb0"), 0, 0.26);
+line(316, 598, 356, 634, 18, C("#3570b8"));
+rrect(368, 642, 27, 16, 6, C("#33415e"), 0.45, 4);
+ellipse(390, 654, 13, 13, C("#fff3a6"), 0, 3);
+glow(392, 654, 58, C("#fff0b0"), 0.45);
 shelf(688);
 
 // ---------- bottom: crisper drawer + sleepy veg ----------
 rrect(512, 824, 330, 100, 22, C("#cfe9f2"), 0, 5, 0.55);
-// greens inside the drawer
+// leafy greens inside the drawer (scalloped lettuce heads)
 for (let i = 0; i < 6; i++) {
-  ellipse(268 + i * 96, 806 + (i % 2) * 26, 52, 40, i % 2 ? C("#6fb84f") : C("#4f9440"), i * 0.4, 3, 0.85);
+  const gx = 268 + i * 96, gy = 806 + (i % 2) * 26;
+  for (let k = 0; k < 6; k++) {
+    const a = (k / 6) * Math.PI * 2;
+    ellipse(gx + Math.cos(a) * 34, gy + Math.sin(a) * 24, 24, 20,
+      i % 2 ? C("#8fd06a") : C("#6fb84f"), 0, 2.5, 0.9);
+  }
+  ellipse(gx, gy, 30, 24, i % 2 ? C("#b5e48c") : C("#8fd06a"), 0, 2.5, 0.95);
 }
 // carrot asleep on top of the drawer edge, Zzz as shapes (no letters)
 {
@@ -388,13 +400,14 @@ for (let i = 0; i < 6; i++) {
 rrect(660, 756, 110, 34, 17, C("#7fc8bc"), 0, 5);
 rrect(788, 756, 30, 20, 8, C("#5da8a0"), 0, 4);
 rrect(824, 756, 14, 22, 5, C("#d64545"), 0, 4);
-eye(618, 748, 10, 0, 0);
-line(604, 740, 632, 740, 7, INK);
-for (const [bx, by, br] of [[852, 716, 10], [876, 688, 14], [906, 652, 18]] as const) {
-  ellipse(bx, by, br, br, C("#ffffff"), 0, 3, 0.5);
+eye(612, 750, 10, 0, 0);
+line(598, 741, 626, 741, 7, INK);
+ellipse(580, 766, 9, 7, C("#3d7a72"), 0, 2.5); // snoring mouth
+for (const [bx, by, br] of [[548, 740, 7], [522, 722, 10]] as const) {
+  ellipse(bx, by, br, br, C("#ffffff"), 0, 3, 0.4);
 }
-// drawer handle + condensation dots on the glass
-rrect(512, 752, 90, 12, 6, C("#87a7b5"), 0, 4);
+// drawer handle low on the glass + condensation dots
+rrect(512, 904, 90, 11, 6, C("#87a7b5"), 0, 4);
 for (let i = 0; i < 26; i++) {
   const x = 210 + ((i * 173) % 600), y = 770 + ((i * 97) % 130);
   ellipse(x, y, 4, 6, C("#ffffff"), 0, 0, 0.55);
