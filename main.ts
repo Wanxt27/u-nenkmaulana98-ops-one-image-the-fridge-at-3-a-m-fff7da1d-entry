@@ -223,10 +223,12 @@ rrect(330, 292, 118, 60, 16, C("#f6c453"), 0, 5);
 rrect(330, 292, 118, 60, 16, C("#ffffff"), 0, 0, 0.18);
 for (let i = 0; i < 7; i++) ellipse(252 + i * 26, 262 + (i % 2) * 10, 17, 11, C("#e8893b"), 0.4, 2);
 rrect(318, 228, 124, 17, 9, C("#7fc8bc"), -0.13, 5); // lid tipped open
-eye(292, 300, 15, 4, 3);
-eye(356, 300, 15, 4, 3);
-line(276, 282, 308, 288, 7, INK); // heavy lids
-line(340, 288, 372, 282, 7, INK);
+eye(292, 304, 15, 4, 4);
+eye(356, 304, 15, 4, 4);
+rrect(292, 290, 19, 9, 8, C("#f6c453")); // droopy sleepy lids over the top half
+rrect(356, 290, 19, 9, 8, C("#f6c453"));
+line(274, 298, 310, 298, 6, INK);
+line(338, 298, 374, 298, 6, INK);
 ellipse(324, 330, 13, 8, C("#8a4b2a"), 0, 3); // little yawn
 ellipse(262, 326, 13, 8, C("#f2a65a"), 0, 0, 0.8);
 ellipse(388, 326, 13, 8, C("#f2a65a"), 0, 0, 0.8);
@@ -275,29 +277,29 @@ poly([[410, 656], [560, 596], [574, 700], [414, 674]], C("#ffedb0"), 0, 0.34);
 glow(408, 662, 66, C("#fff0b0"), 0.5);
 
 // cake slice on the right, pretending nothing happened
-shadow(786, 680, 104, 17);
-poly([[706, 668], [868, 668], [868, 486], [790, 540]], C("#f7a8b8"), 5);
-poly([[706, 668], [868, 668], [868, 616], [736, 616]], C("#fff1d6"), 0, 0.95);
-poly([[730, 584], [868, 584], [868, 548], [764, 548]], C("#fff1d6"), 0, 0.9);
-poly([[790, 540], [868, 486], [868, 520], [806, 566]], C("#e56b8c"), 0, 0.9);
-// the missing bite, scooped out of the pointed end
-for (const [bx, by, br] of [[712, 650, 30], [736, 618, 24], [722, 682, 22]] as const) {
-  ellipse(bx, by, br, br, C("#cfe4ef"));
-  ellipse(bx + 8, by - 4, br * 0.55, br * 0.55, C("#fff1d6"), 0, 0, 0.85);
+shadow(742, 680, 104, 17);
+poly([[654, 668], [830, 668], [830, 486], [738, 540]], C("#f7a8b8"), 5);
+poly([[654, 668], [830, 668], [830, 616], [684, 616]], C("#fff1d6"), 0, 0.95);
+poly([[678, 584], [830, 584], [830, 548], [712, 548]], C("#fff1d6"), 0, 0.9);
+poly([[738, 540], [830, 486], [830, 520], [754, 566]], C("#e56b8c"), 0, 0.9);
+// the missing bite, scooped out of the pointed end (scalloped, crumb edge)
+for (const [bx, by, br] of [[656, 640, 27], [680, 606, 21], [662, 672, 19]] as const) {
+  ellipse(bx, by, br, br, C("#d9ecf4"));
+  ellipse(bx + br * 0.45, by, br * 0.5, br * 0.5, C("#fff1d6"), 0, 0, 0.9);
 }
 // cherry on top, whistling innocent face
-line(838, 486, 856, 448, 7, C("#3d7a2e"));
-ellipse(834, 496, 24, 24, C("#d64545"), 0, 4);
-ellipse(826, 488, 7, 7, C("#ffffff"), 0, 0, 0.85);
-eye(800, 566, 12, -6, -6);   // eyes looking away, up-left
-eye(842, 566, 12, -6, -6);
-ellipse(822, 600, 9, 11, C("#8a4b2a"), 0, 3); // whistling O
-ellipse(782, 596, 12, 8, C("#f28ba0"), 0, 0, 0.9);
-ellipse(856, 596, 12, 8, C("#f28ba0"), 0, 0, 0.9);
+line(800, 486, 818, 448, 7, C("#3d7a2e"));
+ellipse(796, 496, 24, 24, C("#d64545"), 0, 4);
+ellipse(788, 488, 7, 7, C("#ffffff"), 0, 0, 0.85);
+eye(762, 566, 12, -6, -6);   // eyes looking away, up-left
+eye(804, 566, 12, -6, -6);
+ellipse(784, 600, 9, 11, C("#8a4b2a"), 0, 3); // whistling O
+ellipse(744, 596, 12, 8, C("#f28ba0"), 0, 0, 0.9);
+ellipse(818, 596, 12, 8, C("#f28ba0"), 0, 0, 0.9);
 // hands behind back + crumb trail leading away from the bite
-line(862, 626, 892, 664, 15, C("#e56b8c"));
-ellipse(894, 668, 12, 12, C("#fff1d6"), 0, 4);
-for (const [cx2, cy2, r2] of [[688, 688, 7], [656, 696, 6], [624, 690, 5], [700, 700, 5]] as const) {
+line(824, 626, 850, 660, 15, C("#e56b8c"));
+ellipse(852, 664, 12, 12, C("#fff1d6"), 0, 4);
+for (const [cx2, cy2, r2] of [[636, 688, 7], [606, 696, 6], [576, 690, 5], [648, 700, 5]] as const) {
   ellipse(cx2, cy2, r2, r2 * 0.8, C("#e8a75c"), 0, 2);
 }
 
@@ -323,8 +325,9 @@ ellipse(524, 598, 8, 5, C("#7a9a3d"), 0, 2);
   const at = pickle(392, 540, 0.16, "#5da244");
   line(356, 612, 440, 632, 16, C("#4c8a38"));       // arm reaching to chips
   ellipse(444, 633, 13, 13, C("#5da244"), 0, 4);
-  let [x, y] = at(-24, -44); rrect(x, y, 25, 17, 8, C("#141c2e"), 0.16, 3);
-  [x, y] = at(26, -44); rrect(x, y, 25, 17, 8, C("#141c2e"), 0.16, 3);
+  let [x, y] = at(-27, -44); rrect(x, y, 22, 16, 8, C("#141c2e"), 0.16, 3);
+  [x, y] = at(27, -44); rrect(x, y, 22, 16, 8, C("#141c2e"), 0.16, 3);
+  const [wx, wy] = at(20, -50); line(wx, wy, wx + 14, wy + 7, 5, C("#9fd8ff"), 0.9);
   const [bx, by] = at(0, -50); line(bx - 8, by, bx + 8, by, 7, C("#141c2e"));
   const [gx, gy] = at(-32, -50); line(gx, gy, gx + 16, gy + 8, 5, C("#9fd8ff"), 0.9);
   const [mx, my] = at(2, 6); line(mx - 16, my, mx + 20, my - 5, 8, INK); // smirk
